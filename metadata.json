@@ -1,0 +1,6 @@
+{
+  "name": "CUBIC Architecture & Interior",
+  "description": "Luxury architectural and interior design platform with interactive 3D/AR visualization, real-time material pricing, AI spatial advisor, headless CMS, and CAD blueprint export.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

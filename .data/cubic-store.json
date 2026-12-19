@@ -1,0 +1,1024 @@
+{
+  "projects": [
+    {
+      "id": "prj-cubic-pavilion",
+      "slug": "cubic-cliff-pavilion",
+      "title": {
+        "vi": "Biệt thự Vách đá CUBIC Pavilion",
+        "en": "CUBIC Cliff Pavilion Villa",
+        "ja": "CUBIC クリフ・パビリオン邸"
+      },
+      "location": {
+        "vi": "Bãi Trường, Phú Quốc",
+        "en": "Long Beach, Phu Quoc",
+        "ja": "フーコック島バイチュオン"
+      },
+      "city": "Phú Quốc",
+      "lat": 10.1745,
+      "lng": 103.9723,
+      "category": "residential",
+      "year": 2026,
+      "areaSqm": 860,
+      "floors": 2,
+      "client": "Private Collector",
+      "status": "published",
+      "featured": true,
+      "image": "/src/assets/images/hero_cubic_pavilion_1797676186111.jpg",
+      "summary": {
+        "vi": "Khối bê tông trần đúc khuôn gỗ công-xôn 7,5m vươn trên hồ nước vô cực, kết nối hoàn toàn không gian nội thất gỗ sồi và kính Low-E.",
+        "en": "A 7.5m cantilevered board-formed concrete volume hovering above a black basalt infinity pool, dissolving indoor and outdoor living.",
+        "ja": "玄武岩のインフィニティプール上に7.5m片持ちされた打放しコンクリート空間。"
+      },
+      "challenge": {
+        "vi": "Kiểm soát bức xạ nhiệt hướng Tây và hơi muối biển mạnh đồng thời giữ khẩu độ kính không cột dài 12m.",
+        "en": "Mitigating intense western coastal solar gain and salt corrosion while maintaining a 12-meter column-free glass span.",
+        "ja": "西日と塩害を制御しつつ、12メートルの無柱ガラス開口を実現すること。"
+      },
+      "solution": {
+        "vi": "Hệ kết cấu thép dự ứng lực ẩn trong sàn hộp rỗng, trần gỗ teak chịu ẩm và kính hộp ba lớp chống tia UV 92%.",
+        "en": "Post-tensioned hollow-core steel framing, marine-grade teak soffits, and triple-glazed Low-E solar-control curtain walls.",
+        "ja": "ポストテンション構造、耐候性チーク天井、遮熱Low-E三層ガラスを採用。"
+      },
+      "materialsUsed": [
+        "mat-travertine",
+        "mat-walnut",
+        "mat-lowe",
+        "mat-microcement"
+      ],
+      "cadCode": "CBC-PQ-01",
+      "dimensions": {
+        "width": 22,
+        "depth": 15,
+        "height": 7.8
+      },
+      "architectLead": "KTS. Nguyễn Minh Quân",
+      "views": 1842
+    },
+    {
+      "id": "prj-halong-tower",
+      "slug": "emerald-bay-tower-halong",
+      "title": {
+        "vi": "Tháp Condotel Vịnh Ngọc Hạ Long",
+        "en": "Emerald Bay Condotel Tower",
+        "ja": "ハロン・エメラルドベイタワー"
+      },
+      "location": {
+        "vi": "Bán đảo Hùng Thắng, Hạ Long",
+        "en": "Hung Thang Peninsula, Ha Long",
+        "ja": "ハロン市フンタン半島"
+      },
+      "city": "Hạ Long",
+      "lat": 20.9539,
+      "lng": 107.0188,
+      "category": "highrise",
+      "year": 2025,
+      "areaSqm": 42500,
+      "floors": 28,
+      "client": "Bayfront Hospitality Group",
+      "status": "published",
+      "featured": true,
+      "image": "/src/assets/images/project_halong_tower_1797676187128.jpg",
+      "summary": {
+        "vi": "Tổ hợp cao tầng ven vịnh với các tầng ban công trắng vươn ngang tạo bóng râm tự nhiên và tầm nhìn 270 độ ra đảo đá vôi.",
+        "en": "A coastal high-rise condotel defined by deep cantilevered white floor plates that shade recessed bronze glazing and frame 270° bay views.",
+        "ja": "深い白い水平スラブが日陰を生み出し、270度の湾景を望む高層リゾートタワー。"
+      },
+      "challenge": {
+        "vi": "Tối ưu áp lực gió bão cấp 14 trên mặt đứng hướng biển và giảm tải năng lượng điều hòa cho 320 căn hộ nghỉ dưỡng.",
+        "en": "Engineering wind loads for coastal typhoons while cutting HVAC cooling demand across 320 guest suites.",
+        "ja": "台風時の風荷重対策と320室の空調負荷低減の両立。"
+      },
+      "solution": {
+        "vi": "Bo vát khí động học ở bốn góc tháp kết hợp lam chắn nắng nhôm anod màu đồng và mô hình BIM điều phối MEP.",
+        "en": "Aerodynamically chamfered corners paired with deep overhang terraces and full BIM/MEP clash coordination.",
+        "ja": "空力設計のコーナー形状とBIMによる包括的な設備調整。"
+      },
+      "materialsUsed": [
+        "mat-lowe",
+        "mat-brass",
+        "mat-microcement"
+      ],
+      "cadCode": "CBC-HL-28",
+      "dimensions": {
+        "width": 42,
+        "depth": 24,
+        "height": 102
+      },
+      "architectLead": "KTS. Trần Bảo Anh",
+      "views": 2490
+    },
+    {
+      "id": "prj-phuquoc-resort",
+      "slug": "starbay-beach-pavilion",
+      "title": {
+        "vi": "Sảnh Nghỉ Dưỡng Bãi Dài Starbay",
+        "en": "Starbay Beachfront Lounge",
+        "ja": "スターベイ・ビーチフロントラウンジ"
+      },
+      "location": {
+        "vi": "Gành Dầu, Phú Quốc",
+        "en": "Ganh Dau, Phu Quoc",
+        "ja": "フーコック島ガンダウ"
+      },
+      "city": "Phú Quốc",
+      "lat": 10.3352,
+      "lng": 103.8548,
+      "category": "hospitality",
+      "year": 2025,
+      "areaSqm": 1420,
+      "floors": 1,
+      "client": "Starbay Resort Collection",
+      "status": "published",
+      "featured": true,
+      "image": "/src/assets/images/project_phuquoc_resort_1797676187774.jpg",
+      "summary": {
+        "vi": "Không gian đón tiếp thông tầng mái gỗ teak dốc tự nhiên, tường đá travertine mài mờ và cửa trượt mở trọn ra đường chân trời biển.",
+        "en": "A double-height hospitality arrival lounge uniting pitched teak timber rafters, honed Roman travertine walls, and retractable oceanfront glass.",
+        "ja": "チーク材の大屋根とトラバーチン石壁が海と溶け合う開放的なリゾートラウンジ。"
+      },
+      "challenge": {
+        "vi": "Tạo độ vang âm học êm dịu dưới trần cao 7,2m và chống ẩm mốc quanh năm cho đồ nội thất vải lanh.",
+        "en": "Achieving intimate acoustic comfort beneath a 7.2m ridge ceiling while protecting natural linen furnishings from coastal humidity.",
+        "ja": "7.2mの天井高における吸音性と、高湿度環境下での素材耐久性。"
+      },
+      "solution": {
+        "vi": "Tấm tiêu âm gỗ rãnh siêu nhỏ ẩn sau trần nan teak kết hợp thông gió chéo tự nhiên và sàn đá terrazzo chống trượt.",
+        "en": "Micro-perforated acoustic wood panels behind teak battens, passive cross-ventilation, and slip-resistant honed terrazzo paving.",
+        "ja": "吸音スリット天井と自然通風設計、防滑テラゾー床の組み合わせ。"
+      },
+      "materialsUsed": [
+        "mat-travertine",
+        "mat-acoustic",
+        "mat-terrazzo"
+      ],
+      "cadCode": "CBC-SB-04",
+      "dimensions": {
+        "width": 28,
+        "depth": 18,
+        "height": 7.4
+      },
+      "architectLead": "KTS. Lê Thảo Vy",
+      "views": 1620
+    },
+    {
+      "id": "prj-hanoi-penthouse",
+      "slug": "westlake-quiet-penthouse",
+      "title": {
+        "vi": "Penthouse Tối Giản Hồ Tây",
+        "en": "West Lake Quiet Penthouse",
+        "ja": "タイ湖・クワイエットペントハウス"
+      },
+      "location": {
+        "vi": "Quảng An, Tây Hồ, Hà Nội",
+        "en": "Quang An, Tay Ho, Hanoi",
+        "ja": "ハノイ市タイホー区クアンアン"
+      },
+      "city": "Hà Nội",
+      "lat": 21.0674,
+      "lng": 105.8266,
+      "category": "interior",
+      "year": 2026,
+      "areaSqm": 410,
+      "floors": 1,
+      "client": "Mr. & Mrs. Vũ",
+      "status": "published",
+      "featured": true,
+      "image": "/src/assets/images/project_hanoi_penthouse_1797676187306.jpg",
+      "summary": {
+        "vi": "Căn penthouse đề cao vẻ đẹp vật liệu nguyên bản: đá travertine khổ lớn, sàn óc chó xương cá, đồng thau xước và ánh sáng gián tiếp ấm áp.",
+        "en": "An architectural residence celebrating quiet materiality: monolithic travertine slabs, herringbone walnut floors, and sculptural brushed brass lighting.",
+        "ja": "大判トラバーチン石、ヘリンボーンのウォールナット床、真鍮照明が織りなす静謐な邸宅。"
+      },
+      "challenge": {
+        "vi": "Loại bỏ hoàn toàn cảm giác lạnh lẽo của căn hộ kính lớn vào mùa đông miền Bắc nhưng vẫn giữ tinh thần tối giản.",
+        "en": "Balancing expansive floor-to-ceiling skyline glazing with thermal and tactile warmth through Hanoi winters.",
+        "ja": "全面ガラスの開放感と冬の温かみある居住性の両立。"
+      },
+      "solution": {
+        "vi": "Sưởi sàn thủy nhiệt bên dưới lớp gỗ kỹ thuật chịu nhiệt, rèm linen kép điều khiển ngữ cảnh và kịch bản chiếu sáng 2700K–3500K.",
+        "en": "Hydronic radiant underfloor heating beneath engineered walnut, automated double-sheer linen drapery, and tuned 2700K–3500K dimming.",
+        "ja": "床暖房対応エンジニアードウッドと2700K–3500Kの調光ライティング設計。"
+      },
+      "materialsUsed": [
+        "mat-travertine",
+        "mat-walnut",
+        "mat-brass",
+        "mat-lowe"
+      ],
+      "cadCode": "CBC-HN-19",
+      "dimensions": {
+        "width": 19,
+        "depth": 12,
+        "height": 4.1
+      },
+      "architectLead": "KTS. Phạm Gia Huy",
+      "views": 2135
+    },
+    {
+      "id": "prj-saigon-office",
+      "slug": "anphu-design-atelier",
+      "title": {
+        "vi": "Văn Phòng Studio Kiến Trúc An Phú",
+        "en": "An Phu Design Atelier",
+        "ja": "アンフー・デザインアトリエ"
+      },
+      "location": {
+        "vi": "An Phú, TP. Thủ Đức, TP.HCM",
+        "en": "An Phu, Thu Duc City, HCMC",
+        "ja": "ホーチミン市トゥードゥック区アンフー"
+      },
+      "city": "TP.HCM",
+      "lat": 10.7939,
+      "lng": 106.7438,
+      "category": "interior",
+      "year": 2024,
+      "areaSqm": 620,
+      "floors": 2,
+      "client": "CUBIC Architects South",
+      "status": "published",
+      "featured": false,
+      "image": "/src/assets/images/project_saigon_office_1797676189362.jpg",
+      "summary": {
+        "vi": "Không gian làm việc sáng tạo bao quanh sân vườn nhiệt đới trung tâm, trần bê tông vân gỗ và bàn họp nguyên tấm óc chó dài 6m.",
+        "en": "A daylight-filled design studio wrapped around a lush courtyard garden, anchored by a 6m solid walnut critique table beneath board-formed concrete.",
+        "ja": "中庭の緑を囲む自然光豊かなスタジオ。6mの無垢ウォールナット会議テーブルを中心に配置。"
+      },
+      "challenge": {
+        "vi": "Cân bằng ánh sáng làm việc tiêu chuẩn kiến trúc sư với khả năng cách âm khu vực họp trực tuyến BIM quốc tế.",
+        "en": "Balancing museum-grade daylight for model-making with acoustic isolation for global BIM coordination calls.",
+        "ja": "模型制作のための採光とオンライン会議室の遮音性の両立。"
+      },
+      "solution": {
+        "vi": "Vách kính khung thép cách âm hai lớp, tủ sách vật liệu chạy dọc tường và hệ chiếu sáng ray từ tính chuẩn CRI 97.",
+        "en": "Double-glazed steel-framed acoustic partitions, floor-to-ceiling material sample library, and CRI 97 magnetic track lighting.",
+        "ja": "二重ガラススチール間仕切りとCRI 97高演色トラック照明の採用。"
+      },
+      "materialsUsed": [
+        "mat-microcement",
+        "mat-walnut",
+        "mat-acoustic",
+        "mat-lowe"
+      ],
+      "cadCode": "CBC-SG-09",
+      "dimensions": {
+        "width": 16,
+        "depth": 18,
+        "height": 6.8
+      },
+      "architectLead": "KTS. Đặng Hoàng Nam",
+      "views": 1188
+    },
+    {
+      "id": "prj-indochine-villa",
+      "slug": "courtyard-indochine-villa",
+      "title": {
+        "vi": "Biệt Thự Sân Trong Indochine Mới",
+        "en": "Contemporary Indochine Courtyard Villa",
+        "ja": "現代インドシナ中庭ヴィラ"
+      },
+      "location": {
+        "vi": "Ecopark, Hưng Yên",
+        "en": "Ecopark, Hung Yen",
+        "ja": "フンイエン省エコパーク"
+      },
+      "city": "Hà Nội",
+      "lat": 20.9585,
+      "lng": 105.9399,
+      "category": "residential",
+      "year": 2025,
+      "areaSqm": 540,
+      "floors": 2,
+      "client": "Dr. Nguyễn Family",
+      "status": "published",
+      "featured": true,
+      "image": "/src/assets/images/project_indochine_villa_1797676190114.jpg",
+      "summary": {
+        "vi": "Giao thoa tinh tế giữa hình khối lập phương hiện đại, gạch bông gió thủ công, hệ cửa chớp gỗ tếch và sân nước hoa sứ thanh tịnh.",
+        "en": "A serene synthesis of crisp cubic geometry, artisan breeze blocks, dark stained teak louvers, and a central lotus courtyard.",
+        "ja": "現代的なキューブ造形と透かしブロック、チーク材ルーバー、蓮の中庭が調和した住まい。"
+      },
+      "challenge": {
+        "vi": "Giảm nhiệt độ sân trong mùa hè miền Bắc 4-6°C bằng giải pháp kiến trúc thụ động thay vì phụ thuộc điều hòa.",
+        "en": "Passively reducing summer courtyard microclimate temperatures by 4–6°C without heavy mechanical cooling.",
+        "ja": "空調に頼らないパッシブ手法による中庭微気候の冷却。"
+      },
+      "solution": {
+        "vi": "Gạch bông gió tạo hiệu ứng ống khói đối lưu, bồn nước tĩnh giữa sân làm mát bay hơi và cây đại bóng mát hướng Tây.",
+        "en": "Stack-effect perforated screens, an evaporative basalt lotus basin, and mature frangipani canopy shading.",
+        "ja": "通風ブロックによる煙突効果、水盤の気化冷却、落葉樹の遮光計画。"
+      },
+      "materialsUsed": [
+        "mat-terrazzo",
+        "mat-walnut",
+        "mat-sintered"
+      ],
+      "cadCode": "CBC-EC-12",
+      "dimensions": {
+        "width": 17,
+        "depth": 19,
+        "height": 7.5
+      },
+      "architectLead": "KTS. Nguyễn Minh Quân",
+      "views": 1945
+    }
+  ],
+  "articles": [
+    {
+      "id": "art-1",
+      "title": {
+        "vi": "Xu hướng Kiến trúc Lập phương Nhiệt đới 2026",
+        "en": "Tropical Cubic Architecture Trends 2026",
+        "ja": "2026年 トロピカル・キュービック建築の潮流"
+      },
+      "category": "Design Journal",
+      "excerpt": {
+        "vi": "Cách các khối bê tông tối giản kết hợp sân nước, lam gỗ và gạch bông gió thích ứng khí hậu gió mùa Việt Nam.",
+        "en": "How minimal concrete volumes leverage water courts, timber louvers, and perforated screens for monsoon climates.",
+        "ja": "コンクリート造形と水盤・木ルーバーによるモンスーン気候への適応手法。"
+      },
+      "content": {
+        "vi": "Kiến trúc lập phương đương đại tại Việt Nam đã vượt khỏi hình thức hộp kín phương Tây. Bằng cách tách khối theo trục gió Đông Nam, tạo lõi sân trong thông tầng và ứng dụng vật liệu bản địa chịu ẩm, mỗi công trình trở thành một hệ sinh thái vi khí hậu ổn định quanh năm.",
+        "en": "Contemporary cubic architecture in Vietnam moves decisively beyond sealed Western boxes. By splitting volumes along southeast breezes, carving double-height courtyards, and selecting humidity-resilient local stones, buildings become calm passive microclimates.",
+        "ja": "現代ベトナムのキュービック建築は、閉じた箱型から進化し、季節風を取り込む中庭と自然素材によって年間を通じた快適な微気候を実現しています。"
+      },
+      "author": "KTS. Nguyễn Minh Quân",
+      "readTimeMin": 6,
+      "publishedAt": "2026-11-18",
+      "status": "published"
+    },
+    {
+      "id": "art-2",
+      "title": {
+        "vi": "Ứng dụng BIM & Web AR trong Quản lý Dự án Hạng sang",
+        "en": "BIM & Browser Web AR in Luxury Delivery",
+        "ja": "高級建築におけるBIMとブラウザWeb ARの活用"
+      },
+      "category": "Technology",
+      "excerpt": {
+        "vi": "Giảm 34% sai sót thi công và rút ngắn thời gian phê duyệt vật liệu nhờ mô hình 3D trực tiếp trên trình duyệt.",
+        "en": "Cutting construction clashes by 34% and accelerating material sign-off through zero-install browser 3D/AR.",
+        "ja": "インストール不要のブラウザ3D/ARによる施工ミス34%削減と意思決定の高速化。"
+      },
+      "content": {
+        "vi": "Thay vì chờ đợi các bản render tĩnh mất nhiều ngày, chủ đầu tư giờ đây có thể xoay, tách lớp kết cấu, đổi vật liệu đá/gỗ theo báo giá thực tế và đặt mô hình không gian trực tiếp lên mặt bằng thông qua trình duyệt di động.",
+        "en": "Rather than waiting days for static renders, clients now orbit assemblies, explode structural layers, swap stone and timber finishes tied to live supplier prices, and preview spaces directly on site from mobile browsers.",
+        "ja": "静的なパース待ちから脱却し、クライアント自身がリアルタイム価格連動の素材切替や構造レイヤー確認をブラウザ上で完結できます。"
+      },
+      "author": "ForBIM Research Team",
+      "readTimeMin": 5,
+      "publishedAt": "2026-12-02",
+      "status": "published"
+    },
+    {
+      "id": "art-3",
+      "title": {
+        "vi": "Báo cáo Chỉ số Giá Vật liệu Cao cấp Quý IV/2026",
+        "en": "Q4 2026 Luxury Material Price Index",
+        "ja": "2026年第4四半期 高級建材価格指数レポート"
+      },
+      "category": "Market Report",
+      "excerpt": {
+        "vi": "Cập nhật biến động giá đá travertine Ý, kính Low-E ba lớp và gỗ sồi kỹ thuật từ 8 nhà cung cấp chiến lược.",
+        "en": "Quarterly movement across Italian travertine, Low-E triple glazing, and engineered walnut from verified suppliers.",
+        "ja": "イタリア産トラバーチン、Low-Eガラス、エンジニアードウッドの価格動向。"
+      },
+      "content": {
+        "vi": "Trong quý IV/2026, nguồn cung đá tự nhiên từ châu Âu ổn định trở lại giúp giá travertine giảm nhẹ 1,8%, trong khi dòng kính Low-E cản nhiệt tăng nhẹ 2,4% do tiêu chuẩn công trình xanh khắt khe hơn.",
+        "en": "In Q4 2026, stabilized European stone logistics nudged honed travertine down 1.8%, while high-spec Low-E glazing ticked up 2.4% amid stricter green-building envelope codes.",
+        "ja": "2026年第4四半期はトラバーチン価格が1.8%下落した一方、省エネ基準強化によりLow-Eガラスが2.4%上昇しました。"
+      },
+      "author": "Procurement Desk",
+      "readTimeMin": 4,
+      "publishedAt": "2026-12-10",
+      "status": "published"
+    }
+  ],
+  "materials": [
+    {
+      "id": "mat-travertine",
+      "code": "STN-TRV-01",
+      "name": {
+        "vi": "Đá Travertine La Mã mài mờ",
+        "en": "Honed Roman Travertine Slab",
+        "ja": "ローマ産トラバーチン（本磨き）"
+      },
+      "category": "stone",
+      "supplier": "Vicostone Luxury Import",
+      "origin": "Tivoli, Italy",
+      "unit": "m²",
+      "priceVnd": 4650000,
+      "previousPriceVnd": 4735000,
+      "deltaPct": -1.8,
+      "leadTimeDays": 18,
+      "inStock": true,
+      "sustainability": "ISO 14001 Quarry",
+      "swatchHex": "#D8CEBF",
+      "roughness": 0.72,
+      "updatedAt": "2026-12-19T08:00:00Z",
+      "history": [
+        {
+          "date": "Jul",
+          "price": 4820000
+        },
+        {
+          "date": "Aug",
+          "price": 4790000
+        },
+        {
+          "date": "Sep",
+          "price": 4750000
+        },
+        {
+          "date": "Oct",
+          "price": 4735000
+        },
+        {
+          "date": "Nov",
+          "price": 4690000
+        },
+        {
+          "date": "Dec",
+          "price": 4650000
+        }
+      ]
+    },
+    {
+      "id": "mat-walnut",
+      "code": "TMB-WLN-02",
+      "name": {
+        "vi": "Gỗ Óc Chó Kỹ Thuật FSC",
+        "en": "FSC Engineered American Walnut",
+        "ja": "FSC認証ウォールナット複合床材"
+      },
+      "category": "timber",
+      "supplier": "An Cường Architectural",
+      "origin": "North America / VN",
+      "unit": "m²",
+      "priceVnd": 3250000,
+      "previousPriceVnd": 3180000,
+      "deltaPct": 2.2,
+      "leadTimeDays": 12,
+      "inStock": true,
+      "sustainability": "FSC Certified",
+      "swatchHex": "#6E4C34",
+      "roughness": 0.58,
+      "updatedAt": "2026-12-19T08:00:00Z",
+      "history": [
+        {
+          "date": "Jul",
+          "price": 3080000
+        },
+        {
+          "date": "Aug",
+          "price": 3110000
+        },
+        {
+          "date": "Sep",
+          "price": 3140000
+        },
+        {
+          "date": "Oct",
+          "price": 3180000
+        },
+        {
+          "date": "Nov",
+          "price": 3210000
+        },
+        {
+          "date": "Dec",
+          "price": 3250000
+        }
+      ]
+    },
+    {
+      "id": "mat-lowe",
+      "code": "GLZ-LOWE-03",
+      "name": {
+        "vi": "Kính Hộp Low-E Ba Lớp Cản Nhiệt",
+        "en": "Triple-Glazed Low-E Curtain Wall",
+        "ja": "Low-E遮熱三層カーテンウォールガラス"
+      },
+      "category": "glazing",
+      "supplier": "EuroWindow Commercial",
+      "origin": "Germany / VN",
+      "unit": "m²",
+      "priceVnd": 5890000,
+      "previousPriceVnd": 5750000,
+      "deltaPct": 2.4,
+      "leadTimeDays": 25,
+      "inStock": true,
+      "sustainability": "SHGC 0.24 LEED Ready",
+      "swatchHex": "#6D8591",
+      "roughness": 0.08,
+      "updatedAt": "2026-12-19T08:00:00Z",
+      "history": [
+        {
+          "date": "Jul",
+          "price": 5520000
+        },
+        {
+          "date": "Aug",
+          "price": 5600000
+        },
+        {
+          "date": "Sep",
+          "price": 5690000
+        },
+        {
+          "date": "Oct",
+          "price": 5750000
+        },
+        {
+          "date": "Nov",
+          "price": 5820000
+        },
+        {
+          "date": "Dec",
+          "price": 5890000
+        }
+      ]
+    },
+    {
+      "id": "mat-brass",
+      "code": "MTL-BRS-04",
+      "name": {
+        "vi": "Đồng Thau Xước Anod PVD",
+        "en": "Brushed Bronze PVD Architectural Trim",
+        "ja": "PVDヘアライン真鍮・ブロンズ金物"
+      },
+      "category": "metal",
+      "supplier": "Häfele Vietnam",
+      "origin": "Germany",
+      "unit": "m²",
+      "priceVnd": 4120000,
+      "previousPriceVnd": 4080000,
+      "deltaPct": 1,
+      "leadTimeDays": 14,
+      "inStock": true,
+      "sustainability": "92% Recycled Alloy",
+      "swatchHex": "#9A6E3A",
+      "roughness": 0.26,
+      "updatedAt": "2026-12-19T08:00:00Z",
+      "history": [
+        {
+          "date": "Jul",
+          "price": 3980000
+        },
+        {
+          "date": "Aug",
+          "price": 4010000
+        },
+        {
+          "date": "Sep",
+          "price": 4040000
+        },
+        {
+          "date": "Oct",
+          "price": 4080000
+        },
+        {
+          "date": "Nov",
+          "price": 4100000
+        },
+        {
+          "date": "Dec",
+          "price": 4120000
+        }
+      ]
+    },
+    {
+      "id": "mat-microcement",
+      "code": "CON-MCR-05",
+      "name": {
+        "vi": "Vi Xi Măng Kiến Trúc Không Mạch",
+        "en": "Seamless Architectural Microcement",
+        "ja": "シームレス建築マイクロセメント"
+      },
+      "category": "concrete",
+      "supplier": "Secoin Surface Tech",
+      "origin": "Spain / VN",
+      "unit": "m²",
+      "priceVnd": 1680000,
+      "previousPriceVnd": 1715000,
+      "deltaPct": -2,
+      "leadTimeDays": 7,
+      "inStock": true,
+      "sustainability": "Zero VOC Water-Based",
+      "swatchHex": "#A6A49E",
+      "roughness": 0.65,
+      "updatedAt": "2026-12-19T08:00:00Z",
+      "history": [
+        {
+          "date": "Jul",
+          "price": 1760000
+        },
+        {
+          "date": "Aug",
+          "price": 1740000
+        },
+        {
+          "date": "Sep",
+          "price": 1730000
+        },
+        {
+          "date": "Oct",
+          "price": 1715000
+        },
+        {
+          "date": "Nov",
+          "price": 1695000
+        },
+        {
+          "date": "Dec",
+          "price": 1680000
+        }
+      ]
+    },
+    {
+      "id": "mat-terrazzo",
+      "code": "STN-TRZ-06",
+      "name": {
+        "vi": "Đá Terrazzo Thủ Công Hạt Cẩm Thạch",
+        "en": "Artisan Marble-Chip Terrazzo",
+        "ja": "大理石骨材ハンドメイド・テラゾー"
+      },
+      "category": "stone",
+      "supplier": "Secoin Artisan Guild",
+      "origin": "Vietnam",
+      "unit": "m²",
+      "priceVnd": 2350000,
+      "previousPriceVnd": 2310000,
+      "deltaPct": 1.7,
+      "leadTimeDays": 10,
+      "inStock": true,
+      "sustainability": "Reclaimed Marble Chips",
+      "swatchHex": "#E5E1D8",
+      "roughness": 0.44,
+      "updatedAt": "2026-12-19T08:00:00Z",
+      "history": [
+        {
+          "date": "Jul",
+          "price": 2220000
+        },
+        {
+          "date": "Aug",
+          "price": 2250000
+        },
+        {
+          "date": "Sep",
+          "price": 2280000
+        },
+        {
+          "date": "Oct",
+          "price": 2310000
+        },
+        {
+          "date": "Nov",
+          "price": 2330000
+        },
+        {
+          "date": "Dec",
+          "price": 2350000
+        }
+      ]
+    },
+    {
+      "id": "mat-acoustic",
+      "code": "ACS-WOD-07",
+      "name": {
+        "vi": "Tấm Tiêu Âm Nan Gỗ Sồi NRC 0.85",
+        "en": "Fluted Oak Acoustic Panel (NRC 0.85)",
+        "ja": "オーク材吸音リブパネル（NRC 0.85）"
+      },
+      "category": "acoustic",
+      "supplier": "An Cường Architectural",
+      "origin": "Vietnam",
+      "unit": "m²",
+      "priceVnd": 1940000,
+      "previousPriceVnd": 1980000,
+      "deltaPct": -2,
+      "leadTimeDays": 9,
+      "inStock": true,
+      "sustainability": "Recycled PET Felt Backing",
+      "swatchHex": "#B6956B",
+      "roughness": 0.78,
+      "updatedAt": "2026-12-19T08:00:00Z",
+      "history": [
+        {
+          "date": "Jul",
+          "price": 2040000
+        },
+        {
+          "date": "Aug",
+          "price": 2020000
+        },
+        {
+          "date": "Sep",
+          "price": 1995000
+        },
+        {
+          "date": "Oct",
+          "price": 1980000
+        },
+        {
+          "date": "Nov",
+          "price": 1960000
+        },
+        {
+          "date": "Dec",
+          "price": 1940000
+        }
+      ]
+    },
+    {
+      "id": "mat-sintered",
+      "code": "STN-SNT-08",
+      "name": {
+        "vi": "Đá Nung Kết Khổ Lớn Calacatta",
+        "en": "Large-Format Sintered Calacatta Slab",
+        "ja": "大判焼結石カラカッタスラブ"
+      },
+      "category": "stone",
+      "supplier": "Đồng Tâm Surfaces",
+      "origin": "Italy / VN",
+      "unit": "m²",
+      "priceVnd": 3480000,
+      "previousPriceVnd": 3520000,
+      "deltaPct": -1.1,
+      "leadTimeDays": 6,
+      "inStock": true,
+      "sustainability": "100% Natural Minerals",
+      "swatchHex": "#F0EEE9",
+      "roughness": 0.3,
+      "updatedAt": "2026-12-19T08:00:00Z",
+      "history": [
+        {
+          "date": "Jul",
+          "price": 3610000
+        },
+        {
+          "date": "Aug",
+          "price": 3580000
+        },
+        {
+          "date": "Sep",
+          "price": 3540000
+        },
+        {
+          "date": "Oct",
+          "price": 3520000
+        },
+        {
+          "date": "Nov",
+          "price": 3500000
+        },
+        {
+          "date": "Dec",
+          "price": 3480000
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "tsk-1",
+      "projectId": "prj-cubic-pavilion",
+      "title": "Finalize cantilevered soffit lighting detail (2700K linear cove)",
+      "phase": "bim",
+      "assignee": "KTS. Nguyễn Minh Quân",
+      "priority": "high",
+      "dueDate": "2026-12-24",
+      "done": false,
+      "comments": [
+        {
+          "id": "cmt-1",
+          "author": "KTS. Lê Thảo Vy",
+          "role": "Lighting Lead",
+          "text": "IP67 aluminum profile confirmed for marine humidity. Ready for Revit sheet A-402.",
+          "createdAt": "2026-12-18T10:15:00Z"
+        }
+      ]
+    },
+    {
+      "id": "tsk-2",
+      "projectId": "prj-hanoi-penthouse",
+      "title": "Approve travertine bookmatch slabs with client",
+      "phase": "materials",
+      "assignee": "KTS. Phạm Gia Huy",
+      "priority": "high",
+      "dueDate": "2026-12-22",
+      "done": false,
+      "comments": [
+        {
+          "id": "cmt-2",
+          "author": "Procurement Desk",
+          "role": "Materials",
+          "text": "Lots #418 and #419 reserved at Vicostone showroom with 1.8% Q4 discount.",
+          "createdAt": "2026-12-18T14:40:00Z"
+        }
+      ]
+    },
+    {
+      "id": "tsk-3",
+      "projectId": "prj-halong-tower",
+      "title": "Wind-load BIM clash check on podium bronze louvers",
+      "phase": "bim",
+      "assignee": "KTS. Trần Bảo Anh",
+      "priority": "medium",
+      "dueDate": "2026-12-28",
+      "done": true,
+      "comments": []
+    },
+    {
+      "id": "tsk-4",
+      "projectId": "prj-indochine-villa",
+      "title": "Courtyard drainage & lotus basin waterproofing inspection",
+      "phase": "supervision",
+      "assignee": "KTS. Đặng Hoàng Nam",
+      "priority": "medium",
+      "dueDate": "2026-12-30",
+      "done": false,
+      "comments": []
+    }
+  ],
+  "analytics": {
+    "totalViews": 14842,
+    "viewer3dOpens": 4196,
+    "arLaunches": 1286,
+    "cadExports": 648,
+    "quotesGenerated": 912,
+    "aiConsults": 1548,
+    "bookingsCount": 38,
+    "revenueDepositVnd": 1900000000,
+    "dailySeries": [
+      {
+        "day": "13/12",
+        "views": 1840,
+        "interactive3d": 510,
+        "leads": 18
+      },
+      {
+        "day": "14/12",
+        "views": 2020,
+        "interactive3d": 580,
+        "leads": 22
+      },
+      {
+        "day": "15/12",
+        "views": 1950,
+        "interactive3d": 545,
+        "leads": 19
+      },
+      {
+        "day": "16/12",
+        "views": 2210,
+        "interactive3d": 640,
+        "leads": 27
+      },
+      {
+        "day": "17/12",
+        "views": 2340,
+        "interactive3d": 692,
+        "leads": 31
+      },
+      {
+        "day": "18/12",
+        "views": 2180,
+        "interactive3d": 615,
+        "leads": 24
+      },
+      {
+        "day": "19/12",
+        "views": 2302,
+        "interactive3d": 616,
+        "leads": 29
+      }
+    ],
+    "funnel": [
+      {
+        "stage": "Visits",
+        "count": 14842
+      },
+      {
+        "stage": "3D / AR",
+        "count": 4196
+      },
+      {
+        "stage": "Quote / AI",
+        "count": 2460
+      },
+      {
+        "stage": "Booking",
+        "count": 38
+      }
+    ],
+    "devices": [
+      {
+        "name": "Desktop",
+        "value": 58
+      },
+      {
+        "name": "Mobile",
+        "value": 34
+      },
+      {
+        "name": "Tablet",
+        "value": 8
+      }
+    ],
+    "recentEvents": [
+      {
+        "id": "evt-1797678067281-193",
+        "type": "ar_open",
+        "label": "West Lake Quiet Penthouse",
+        "timestamp": "2026-12-19T11:01:07.281Z"
+      },
+      {
+        "id": "evt-1797678060985-979",
+        "type": "ar_open",
+        "label": "West Lake Quiet Penthouse",
+        "timestamp": "2026-12-19T11:01:00.985Z"
+      },
+      {
+        "id": "evt-1797678044422-723",
+        "type": "3d_open",
+        "label": "West Lake Quiet Penthouse",
+        "timestamp": "2026-12-19T11:00:44.422Z"
+      },
+      {
+        "id": "evt-1797678044411-185",
+        "type": "page_view",
+        "label": "View: studio3d",
+        "timestamp": "2026-12-19T11:00:44.411Z"
+      },
+      {
+        "id": "evt-1797677968175-667",
+        "type": "ai_concept",
+        "label": "Luxury Villa Living & Dining · Warm Minimalism",
+        "timestamp": "2026-12-19T10:59:28.175Z"
+      },
+      {
+        "id": "evt-1797677968031-681",
+        "type": "ai_concept",
+        "label": "Luxury Villa Living & Dining · Warm Minimalism",
+        "timestamp": "2026-12-19T10:59:28.031Z"
+      },
+      {
+        "id": "evt-1797677953799-695",
+        "type": "page_view",
+        "label": "View: workspace",
+        "timestamp": "2026-12-19T10:59:13.799Z"
+      },
+      {
+        "id": "evt-1797677951795-907",
+        "type": "page_view",
+        "label": "View: materials",
+        "timestamp": "2026-12-19T10:59:11.795Z"
+      },
+      {
+        "id": "evt-1797677931843-981",
+        "type": "page_view",
+        "label": "View: materials",
+        "timestamp": "2026-12-19T10:58:51.843Z"
+      },
+      {
+        "id": "evt-1797677930794-897",
+        "type": "page_view",
+        "label": "View: workspace",
+        "timestamp": "2026-12-19T10:58:50.794Z"
+      },
+      {
+        "id": "evt-1797677929223-804",
+        "type": "page_view",
+        "label": "View: workspace",
+        "timestamp": "2026-12-19T10:58:49.223Z"
+      },
+      {
+        "id": "evt-1797677929080-830",
+        "type": "page_view",
+        "label": "View: materials",
+        "timestamp": "2026-12-19T10:58:49.080Z"
+      },
+      {
+        "id": "evt-1797677927690-272",
+        "type": "page_view",
+        "label": "View: projects",
+        "timestamp": "2026-12-19T10:58:47.690Z"
+      },
+      {
+        "id": "evt-1797676982732-119",
+        "type": "page_view",
+        "label": "View: projects",
+        "timestamp": "2026-12-19T10:43:02.732Z"
+      },
+      {
+        "id": "evt-1797676980367-567",
+        "type": "page_view",
+        "label": "View: workspace",
+        "timestamp": "2026-12-19T10:43:00.367Z"
+      }
+    ]
+  },
+  "bookings": [],
+  "lastSyncedAt": "2026-12-19T11:01:07.282Z"
+}

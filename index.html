@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>CUBIC Architecture &amp; Interior — Thiết Kế Kiến Trúc &amp; Nội Thất Cao Cấp</title>
+    <meta
+      name="description"
+      content="Nền tảng thiết kế kiến trúc và nội thất cao cấp với xem trước 3D/AR trực tiếp trên trình duyệt, xuất CAD/render, bảng giá vật liệu thời gian thực và AI tư vấn không gian."
+    />
+    <meta name="keywords" content="CUBIC Architects, thiết kế kiến trúc cao cấp, nội thất hạng sang, 3D AR architecture, BIM Vietnam, báo giá vật liệu xây dựng" />
+    <meta name="theme-color" content="#111315" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="CUBIC" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CUBIC Architecture & Interior" />
+    <meta property="og:title" content="CUBIC Architecture & Interior — Luxury Architecture & 3D Studio" />
+    <meta
+      property="og:description"
+      content="Khám phá dự án kiến trúc cao cấp, trải nghiệm 3D/AR trực tiếp trên trình duyệt, quản lý vật liệu và AI gợi ý phối cảnh nội thất."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CUBIC Architecture & Interior" />
+    <meta
+      name="twitter:description"
+      content="Luxury architecture & interior studio with interactive 3D/AR previews, real-time material pricing, and AI spatial design."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ArchitectureFirm",
+        "name": "CUBIC Architecture & Interior",
+        "url": "https://cubicarchi.com",
+        "description": "Giải pháp kiến trúc, nội thất và xây dựng trọn gói (Design & Build) cao cấp tại TP.HCM.",
+        "email": "studio@cubicarchi.com",
+        "telephone": "+84-938-194-591",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "50/15 Đường 45, Phường An Hội Tây, Gò Vấp",
+          "addressLocality": "Ho Chi Minh City",
+          "addressCountry": "VN"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 10.8404,
+          "longitude": 106.6512
+        },
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Architectural, Interior & Construction Services",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Thiết kế kiến trúc" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Thiết kế nội thất" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Thi công xây dựng" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Thi công nội thất" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Thiết kế và thi công trọn gói" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Cải tạo không gian" } }
+          ]
+        }
+      }
+    </script>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('cubic_theme');
+          if (saved === 'dark') {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-[#FAF8F4] text-[#0E1116] dark:bg-[#0B0D11] dark:text-[#F4F1EB] antialiased selection:bg-[#D4551A]/18">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

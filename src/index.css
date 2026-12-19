@@ -1,0 +1,499 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-ember: #d4551a;
+  --color-ember-bright: #ff5a00;
+  --color-champagne: #b8935a;
+  --color-ink: #0e1116;
+  --color-slate-ink: #4a5260;
+  --color-chalk: #faf8f4;
+  --color-travertine: #f0ece4;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #faf8f4;
+    color: #0e1116;
+  }
+
+  .dark body {
+    background-color: #0b0d11;
+    color: #f4f1eb;
+    letter-spacing: 0.008em;
+  }
+
+  h1, h2, .font-editorial {
+    text-wrap: balance;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Subtle Architectural Drafting Grids (High-Contrast Light + Refined Dark) */
+.architect-grid-light {
+  background-color: #faf8f4;
+  background-image:
+    linear-gradient(to right, rgba(14, 17, 22, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(14, 17, 22, 0.045) 1px, transparent 1px);
+  background-size: 68px 68px;
+}
+
+.dark .architect-grid-light {
+  background-color: #0b0d11;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+}
+
+.architect-grid-warm {
+  background-color: #f0ece4;
+  background-image:
+    linear-gradient(to right, rgba(14, 17, 22, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(14, 17, 22, 0.05) 1px, transparent 1px);
+  background-size: 76px 76px;
+}
+
+.dark .architect-grid-warm {
+  background-color: #101318;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+}
+
+/* =========================================================
+   NEW SIGNATURE MENU: ARCHITECTURAL SHUTTER + MICRO-INDEX
+   Resting  -> Architectural Slate (#5B6472) + faint index
+   Hover    -> Smooth vertical clip-path reveal to Ink -> Ember
+   Active   -> Bold Deep Ink / Chalk + solid Ember datum line
+   ========================================================= */
+.arch-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 40px;
+  padding: 0 2px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.arch-nav-index {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  line-height: 1;
+  color: #b8935a;
+  opacity: 0.55;
+  transform: translateY(-3px);
+  transition: opacity 220ms ease, color 220ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.arch-nav-label {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: #4a5260;
+  transition: color 220ms ease;
+}
+.dark .arch-nav-label {
+  color: #9ca3af;
+}
+
+.arch-nav-label::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  color: #d4551a;
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.dark .arch-nav-label::after {
+  color: #ff6b2b;
+}
+
+.arch-nav-rule {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #0e1116 0%, #b8935a 50%, #d4551a 100%);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease;
+  opacity: 0;
+}
+.dark .arch-nav-rule {
+  background: linear-gradient(90deg, #faf8f4 0%, #c89b63 50%, #ff6b2b 100%);
+}
+
+.arch-nav-link:hover .arch-nav-index,
+.arch-nav-link[data-active="true"] .arch-nav-index {
+  opacity: 1;
+  color: #d4551a;
+  transform: translateY(-4px);
+}
+.arch-nav-link:hover .arch-nav-label::after {
+  clip-path: inset(0 0 0 0);
+}
+.arch-nav-link:hover .arch-nav-rule {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+.arch-nav-link[data-active="true"] .arch-nav-label {
+  color: #0e1116;
+  font-weight: 600;
+}
+.dark .arch-nav-link[data-active="true"] .arch-nav-label {
+  color: #faf8f4;
+  font-weight: 600;
+}
+.arch-nav-link[data-active="true"] .arch-nav-rule {
+  background: #d4551a;
+  transform: scaleX(1);
+  opacity: 1;
+}
+.dark .arch-nav-link[data-active="true"] .arch-nav-rule {
+  background: #ff6b2b;
+}
+
+/* Smooth full-viewport desktop tab transition */
+@keyframes viewReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.view-stage {
+  animation: viewReveal 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Fullscreen architectural index drawer links */
+.drawer-index-link {
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), color 220ms ease;
+}
+.drawer-index-link:hover {
+  transform: translateX(12px);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Keep legacy hinge-nav-item styles for secondary controls if referenced */
+.hinge-nav-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  padding: 0 3px;
+  perspective: 760px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.hinge-nav-rotor {
+  position: relative;
+  display: inline-block;
+  transform-style: preserve-3d;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: center bottom;
+}
+
+.hinge-face {
+  display: block;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition: color 220ms ease, opacity 220ms ease;
+}
+
+.hinge-face-front {
+  color: #5b6472;
+}
+.dark .hinge-face-front {
+  color: #9ca3af;
+}
+
+.hinge-sweep-rule {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 2px;
+  background: linear-gradient(90deg, #0e1116 0%, #b8935a 45%, #d4551a 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+  opacity: 0;
+}
+.dark .hinge-sweep-rule {
+  background: linear-gradient(90deg, #faf8f4 0%, #c89b63 45%, #ff6b2b 100%);
+}
+
+.hinge-face-hover {
+  position: absolute;
+  inset: 0;
+  color: #d4551a;
+  transform: rotateX(-90deg) translateZ(10px);
+  transform-origin: center top;
+  opacity: 0;
+}
+.dark .hinge-face-hover {
+  color: #ff6b2b;
+}
+
+.hinge-nav-item:hover .hinge-nav-rotor,
+.hinge-nav-item:focus-visible .hinge-nav-rotor {
+  transform: rotateX(90deg) translateZ(-6px);
+}
+.hinge-nav-item:hover .hinge-face-front,
+.hinge-nav-item:focus-visible .hinge-face-front {
+  color: #0e1116;
+  opacity: 0.22;
+}
+.dark .hinge-nav-item:hover .hinge-face-front,
+.dark .hinge-nav-item:focus-visible .hinge-face-front {
+  color: #faf8f4;
+  opacity: 0.22;
+}
+.hinge-nav-item:hover .hinge-face-hover,
+.hinge-nav-item:focus-visible .hinge-face-hover {
+  opacity: 1;
+}
+.hinge-nav-item:hover .hinge-sweep-rule,
+.hinge-nav-item:focus-visible .hinge-sweep-rule {
+  transform: scaleX(1);
+  opacity: 1;
+}
+.hinge-nav-item[data-active="true"] .hinge-face-front {
+  color: #0e1116;
+  font-weight: 700;
+}
+.dark .hinge-nav-item[data-active="true"] .hinge-face-front {
+  color: #faf8f4;
+  font-weight: 700;
+}
+.hinge-nav-item[data-active="true"] .hinge-sweep-rule {
+  background: #d4551a;
+  transform: scaleX(1);
+  opacity: 1;
+}
+.dark .hinge-nav-item[data-active="true"] .hinge-sweep-rule {
+  background: #ff6b2b;
+}
+
+/* High-Contrast Architectural Hinge Shutter Buttons */
+.hinge-btn-primary {
+  position: relative;
+  overflow: hidden;
+  background-color: #0e1116;
+  color: #faf8f4;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), background-color 240ms ease, box-shadow 240ms ease;
+}
+.dark .hinge-btn-primary {
+  background-color: #faf8f4;
+  color: #0e1116;
+}
+.hinge-btn-primary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: #d4551a;
+  transform: translateY(100%);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 0;
+}
+.hinge-btn-primary > * {
+  position: relative;
+  z-index: 1;
+}
+.hinge-btn-primary:hover::before {
+  transform: translateY(0);
+}
+.hinge-btn-primary:hover {
+  color: #ffffff;
+  box-shadow: 0 12px 26px -12px rgba(212, 85, 26, 0.6);
+  transform: translateY(-1px);
+}
+
+.hinge-btn-ember {
+  position: relative;
+  overflow: hidden;
+  background-color: #d4551a;
+  color: #ffffff;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease;
+}
+.hinge-btn-ember::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0.28) 50%, rgba(255, 255, 255, 0) 70%);
+  transform: translateX(-115%);
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.hinge-btn-ember:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px -10px rgba(212, 85, 26, 0.6);
+}
+.hinge-btn-ember:hover::after {
+  transform: translateX(115%);
+}
+
+/* Interactive Architectural Card & Row Hinges */
+.hinge-service-row {
+  position: relative;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), background-color 220ms ease, border-color 220ms ease;
+}
+.hinge-service-row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: #d4551a;
+  transform: scaleY(0);
+  transform-origin: top center;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hinge-service-row:hover::before,
+.hinge-service-row[data-active="true"]::before {
+  transform: scaleY(1);
+}
+.hinge-service-row:hover,
+.hinge-service-row[data-active="true"] {
+  background-color: #ffffff;
+}
+.dark .hinge-service-row:hover,
+.dark .hinge-service-row[data-active="true"] {
+  background-color: rgba(255, 255, 255, 0.045);
+}
+
+.hinge-card {
+  position: relative;
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), border-color 240ms ease, box-shadow 280ms ease;
+  transform-origin: center top;
+}
+.hinge-card:hover {
+  transform: translateY(-4px);
+  border-color: #d4551a;
+  box-shadow: 0 22px 42px -26px rgba(14, 17, 22, 0.22);
+}
+.dark .hinge-card:hover {
+  box-shadow: 0 22px 42px -24px rgba(0, 0, 0, 0.65);
+}
+
+/* Editorial hotspot pulse */
+@keyframes emberPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(212, 85, 26, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 9px rgba(212, 85, 26, 0);
+  }
+}
+.cubic-hotspot {
+  animation: emberPulse 2.4s ease-in-out infinite;
+}
+
+/* Smooth hairline scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(14, 17, 22, 0.2);
+  border-radius: 3px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.22);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #d4551a;
+}
+
+/* Leaflet crisp light-first styling + clean dark mode override */
+.leaflet-tile-pane {
+  filter: saturate(0.75) contrast(1.03);
+}
+.dark .leaflet-tile-pane {
+  filter: invert(0.92) hue-rotate(180deg) brightness(0.88) contrast(0.96) saturate(0.5);
+}
+.leaflet-container {
+  font-family: var(--font-sans);
+  z-index: 1;
+}
+.cubic-map-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 2px;
+  background: #0e1116;
+  color: #faf8f4;
+  border: 2px solid #ffffff;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  box-shadow: 0 6px 14px rgba(14, 17, 22, 0.3);
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+.cubic-map-marker:hover {
+  transform: scale(1.16);
+  background: #d4551a;
+}
+.cubic-map-marker--office {
+  background: #d4551a;
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}
