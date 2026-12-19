@@ -1,3 +1,6 @@
+import type { PermissionKey, UserRole } from './utils/permissions.ts';
+export type { PermissionKey, UserRole };
+
 export type Locale = 'vi' | 'en' | 'ja';
 export type ViewId = 'home' | 'projects' | 'services' | 'studio3d' | 'materials' | 'workspace' | 'contact' | 'admin';
 export type ProjectCategory =
@@ -189,14 +192,15 @@ export interface AppBootstrap {
   lastSyncedAt: string;
 }
 
-export type UserRole = 'admin' | 'editor' | 'architect';
-
 export interface PublicUser {
   id: string;
   name: string;
   email: string;
   role: UserRole;
   active: boolean;
+  isOwner?: boolean;
+  permissions: PermissionKey[];
+  hasCustomPermissions?: boolean;
   createdAt: string;
   lastLoginAt: string | null;
 }

@@ -20,10 +20,20 @@ import type {
   BookingRecord,
   CollabTask,
   MaterialItem,
+  PermissionKey,
   ProjectItem,
   PublicUser,
   UserRole,
 } from './src/types.ts';
+import {
+  ALL_PERMISSIONS,
+  isValidRole,
+  permissionsMatchDefaults,
+  resolveEffectivePermissions,
+  ROLE_DEFAULT_PERMISSIONS,
+  sanitizePermissions,
+  userHasPermission,
+} from './src/utils/permissions.ts';
 
 const PORT = Number(process.env.PORT || 3000);
 const DATA_DIR = path.resolve(process.cwd(), '.data');
@@ -48,6 +58,8 @@ interface UserRecord {
   email: string;
   role: UserRole;
   active: boolean;
+  isOwner?: boolean;
+  permissions?: PermissionKey[];
   passwordHash: string;
   passwordSalt: string;
   createdAt: string;
@@ -174,12 +186,17 @@ function sanitizeImageUrl(val: unknown, fallback: string): string {
 }
 
 function toPublicUser(u: UserRecord): PublicUser {
+  const safeRole: UserRole = isValidRole(u.role) ? u.role : 'viewer';
+  const effective = resolveEffectivePermissions(safeRole, u.permissions);
   return {
     id: u.id,
     name: u.name,
     email: u.email,
-    role: u.role,
+    role: safeRole,
     active: u.active,
+    isOwner: Boolean(u.isOwner),
+    permissions: effective,
+    hasCustomPermissions: safeRole !== 'admin' && !permissionsMatchDefaults(safeRole, effective),
     createdAt: u.createdAt,
     lastLoginAt: u.lastLoginAt,
   };
@@ -276,6 +293,9 @@ function requireAuth(req: AuthedRequest, res: Response, next: NextFunction) {
       email: sess.email,
       role: 'admin',
       active: true,
+      isOwner: true,
+      permissions: [...ALL_PERMISSIONS],
+      hasCustomPermissions: false,
       createdAt: new Date().toISOString(),
       lastLoginAt: new Date().toISOString(),
     };
@@ -294,10 +314,18 @@ function requireAuth(req: AuthedRequest, res: Response, next: NextFunction) {
   next();
 }
 
-function requireRole(...roles: UserRole[]) {
+function requirePermission(...perms: PermissionKey[]) {
   return (req: AuthedRequest, res: Response, next: NextFunction) => {
-    if (!req.authUser || !roles.includes(req.authUser.role)) {
-      res.status(403).json({ error: 'Tài khoản của bạn không có quyền thực hiện thao tác này.' });
+    if (!req.authUser) {
+      res.status(401).json({ error: 'Vui lòng đăng nhập tài khoản quản trị để tiếp tục.' });
+      return;
+    }
+    const allowed = perms.every((perm) => userHasPermission(req.authUser, perm));
+    if (!allowed) {
+      res.status(403).json({
+        error: 'Tài khoản của bạn chưa được cấp quyền thực hiện thao tác này.',
+        missingPermission: perms.find((perm) => !userHasPermission(req.authUser, perm)),
+      });
       return;
     }
     next();
@@ -345,12 +373,17 @@ function logEvent(type: string, label: string) {
 
 async function startServer() {
   const app = express();
+  app.set('trust proxy', 1);
   app.use(express.json({ limit: '2mb' }));
 
-  // Basic security headers
-  app.use((_req, res, next) => {
+  // Basic security headers + never cache API auth/CMS responses
+  app.use((req, res, next) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    if (req.path.startsWith('/api/')) {
+      res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+      res.setHeader('Pragma', 'no-cache');
+    }
     next();
   });
 
@@ -406,6 +439,8 @@ async function startServer() {
       email,
       role: 'admin',
       active: true,
+      isOwner: true,
+      permissions: [...ALL_PERMISSIONS],
       passwordHash: hash,
       passwordSalt: salt,
       createdAt: now,
@@ -441,6 +476,8 @@ async function startServer() {
         email: email || 'admin@cubicarchi.com',
         role: 'admin',
         active: true,
+        isOwner: true,
+        permissions: [...ALL_PERMISSIONS],
         passwordHash: '',
         passwordSalt: '',
         createdAt: new Date().toISOString(),
@@ -499,6 +536,12 @@ async function startServer() {
     const { salt, hash } = hashPassword(newPassword);
     user.passwordSalt = salt;
     user.passwordHash = hash;
+    // Revoke other active sessions for this user while keeping the current session alive
+    for (const [tok, sess] of sessions.entries()) {
+      if (sess.userId === user.id && tok !== req.authToken) {
+        sessions.delete(tok);
+      }
+    }
     recordAudit(req.authUser, 'auth.password_change', user.email);
     saveStore();
     res.json({ ok: true });
@@ -508,7 +551,9 @@ async function startServer() {
   // ADMIN ACCOUNTS, LEADS, BOOKINGS & AUDIT (PROTECTED)
   // =======================================================
   app.get('/api/admin/overview', requireAuth, (req: AuthedRequest, res: Response) => {
-    const canSeeLeads = req.authUser!.role === 'admin' || req.authUser!.role === 'editor';
+    const canSeeLeads = userHasPermission(req.authUser, 'leads:read');
+    const canSeeAudit = userHasPermission(req.authUser, 'audit:read');
+    const canManageUsers = userHasPermission(req.authUser, 'users:manage');
     res.json({
       counts: {
         projects: store.projects.length,
@@ -518,23 +563,21 @@ async function startServer() {
         tasksOpen: store.tasks.filter((t) => !t.done).length,
         inquiries: canSeeLeads ? store.inquiries.length : 0,
         bookings: canSeeLeads ? store.bookings.length : 0,
-        users: req.authUser!.role === 'admin' ? store.users.length : 0,
+        users: canManageUsers ? store.users.length : 0,
       },
       revenueDepositVnd: canSeeLeads ? store.analytics.revenueDepositVnd : 0,
-      auditLogs: canSeeLeads ? store.auditLogs.slice(0, 40) : [],
+      auditLogs: canSeeAudit ? store.auditLogs.slice(0, 40) : [],
     });
   });
 
-  app.get('/api/admin/users', requireAuth, requireRole('admin'), (_req: AuthedRequest, res: Response) => {
+  app.get('/api/admin/users', requireAuth, requirePermission('users:manage'), (_req: AuthedRequest, res: Response) => {
     res.json({ users: store.users.map(toPublicUser) });
   });
 
-  app.post('/api/admin/users', requireAuth, requireRole('admin'), (req: AuthedRequest, res: Response) => {
+  app.post('/api/admin/users', requireAuth, requirePermission('users:manage'), (req: AuthedRequest, res: Response) => {
     const name = sanitizeString(req.body?.name, 80);
     const email = sanitizeString(req.body?.email, 120).toLowerCase();
-    const role: UserRole = ['admin', 'editor', 'architect'].includes(String(req.body?.role))
-      ? (req.body.role as UserRole)
-      : 'editor';
+    const role: UserRole = isValidRole(req.body?.role) ? req.body.role : 'editor';
     const password = typeof req.body?.password === 'string' ? req.body.password : '';
     if (!name || !email || !email.includes('@')) {
       res.status(400).json({ error: 'Vui lòng nhập đầy đủ tên và email hợp lệ.' });
@@ -548,6 +591,13 @@ async function startServer() {
       res.status(409).json({ error: 'Email này đã tồn tại trong hệ thống.' });
       return;
     }
+    const permissions =
+      role === 'admin'
+        ? [...ALL_PERMISSIONS]
+        : Array.isArray(req.body?.permissions)
+        ? sanitizePermissions(req.body.permissions, role)
+        : [...ROLE_DEFAULT_PERMISSIONS[role]];
+
     const { salt, hash } = hashPassword(password);
     const user: UserRecord = {
       id: `usr-${Date.now()}-${Math.floor(Math.random() * 100)}`,
@@ -555,27 +605,45 @@ async function startServer() {
       email,
       role,
       active: true,
+      isOwner: false,
+      permissions,
       passwordHash: hash,
       passwordSalt: salt,
       createdAt: new Date().toISOString(),
       lastLoginAt: null,
     };
     store.users.push(user);
-    recordAudit(req.authUser!, 'user.create', `${email} (${role})`);
+    recordAudit(req.authUser!, 'user.create', `${email} (${role} · ${permissions.length} quyền)`);
     saveStore();
     res.status(201).json({ user: toPublicUser(user) });
   });
 
-  app.patch('/api/admin/users/:id', requireAuth, requireRole('admin'), (req: AuthedRequest, res: Response) => {
+  app.patch('/api/admin/users/:id', requireAuth, requirePermission('users:manage'), (req: AuthedRequest, res: Response) => {
     const target = store.users.find((u) => u.id === req.params.id);
     if (!target) {
       res.status(404).json({ error: 'Không tìm thấy tài khoản.' });
       return;
     }
-    const nextRole = ['admin', 'editor', 'architect'].includes(String(req.body?.role))
-      ? (req.body.role as UserRole)
-      : target.role;
+    const actorIsOwner = Boolean(req.authUser!.isOwner);
+    const isSelf = target.id === req.authUser!.id;
+
+    if (target.isOwner && !actorIsOwner) {
+      res.status(403).json({ error: 'Chỉ Chủ sở hữu hệ thống mới có thể chỉnh sửa tài khoản Owner.' });
+      return;
+    }
+
+    const nextRole: UserRole = isValidRole(req.body?.role) ? req.body.role : target.role;
     const nextActive = typeof req.body?.active === 'boolean' ? req.body.active : target.active;
+
+    if (isSelf && (nextRole !== 'admin' || !nextActive)) {
+      res.status(400).json({ error: 'Không thể tự hạ quyền hoặc tự khóa tài khoản đang đăng nhập.' });
+      return;
+    }
+
+    if (target.isOwner && (nextRole !== 'admin' || !nextActive)) {
+      res.status(400).json({ error: 'Không thể hạ quyền hoặc khóa tài khoản Chủ sở hữu.' });
+      return;
+    }
 
     if (target.role === 'admin' && target.active && (nextRole !== 'admin' || !nextActive)) {
       if (activeAdminCount() <= 1) {
@@ -583,17 +651,37 @@ async function startServer() {
         return;
       }
     }
+
+    const prevRole = target.role;
+    const roleChanged = nextRole !== prevRole;
+
     if (typeof req.body?.name === 'string' && sanitizeString(req.body.name, 80)) {
       target.name = sanitizeString(req.body.name, 80);
     }
     target.role = nextRole;
     target.active = nextActive;
 
-    if (typeof req.body?.resetPassword === 'string' && req.body.resetPassword.length >= 8) {
+    let permissionsUpdated = false;
+    if (nextRole === 'admin') {
+      target.permissions = [...ALL_PERMISSIONS];
+    } else if (Array.isArray(req.body?.permissions)) {
+      target.permissions = sanitizePermissions(req.body.permissions, nextRole);
+      permissionsUpdated = true;
+    } else if (req.body?.resetPermissionsToDefault === true || roleChanged) {
+      target.permissions = [...ROLE_DEFAULT_PERMISSIONS[nextRole]];
+      permissionsUpdated = true;
+    }
+
+    let passwordReset = false;
+    if (typeof req.body?.resetPassword === 'string' && req.body.resetPassword.length > 0) {
+      if (req.body.resetPassword.length < 8) {
+        res.status(400).json({ error: 'Mật khẩu đặt lại phải có ít nhất 8 ký tự.' });
+        return;
+      }
       const { salt, hash } = hashPassword(req.body.resetPassword);
       target.passwordSalt = salt;
       target.passwordHash = hash;
-      // Revoke existing sessions for the reset account
+      passwordReset = true;
       for (const [tok, sess] of sessions.entries()) {
         if (sess.userId === target.id) sessions.delete(tok);
       }
@@ -603,12 +691,17 @@ async function startServer() {
       }
     }
 
-    recordAudit(req.authUser!, 'user.update', `${target.email} (${target.role}, ${target.active ? 'active' : 'disabled'})`);
+    const action = permissionsUpdated && !roleChanged && !passwordReset ? 'user.permissions' : 'user.update';
+    recordAudit(
+      req.authUser!,
+      action,
+      `${target.email} (${target.role}${target.active ? '' : ', khóa'}${passwordReset ? ', reset MK' : ''}${permissionsUpdated ? `, ${target.permissions?.length ?? 0} quyền` : ''})`,
+    );
     saveStore();
     res.json({ user: toPublicUser(target) });
   });
 
-  app.delete('/api/admin/users/:id', requireAuth, requireRole('admin'), (req: AuthedRequest, res: Response) => {
+  app.delete('/api/admin/users/:id', requireAuth, requirePermission('users:manage'), (req: AuthedRequest, res: Response) => {
     const idx = store.users.findIndex((u) => u.id === req.params.id);
     if (idx === -1) {
       res.status(404).json({ error: 'Không tìm thấy tài khoản.' });
@@ -617,6 +710,10 @@ async function startServer() {
     const target = store.users[idx];
     if (target.id === req.authUser!.id) {
       res.status(400).json({ error: 'Không thể tự xóa tài khoản đang đăng nhập.' });
+      return;
+    }
+    if (target.isOwner) {
+      res.status(403).json({ error: 'Không thể xóa tài khoản Chủ sở hữu hệ thống.' });
       return;
     }
     if (target.role === 'admin' && target.active && activeAdminCount() <= 1) {
@@ -632,27 +729,27 @@ async function startServer() {
     res.json({ ok: true });
   });
 
-  app.get('/api/admin/inquiries', requireAuth, requireRole('admin', 'editor'), (_req: AuthedRequest, res: Response) => {
+  app.get('/api/admin/inquiries', requireAuth, requirePermission('leads:read'), (_req: AuthedRequest, res: Response) => {
     res.json({ inquiries: store.inquiries });
   });
 
-  app.delete('/api/admin/inquiries/:id', requireAuth, requireRole('admin', 'editor'), (req: AuthedRequest, res: Response) => {
+  app.delete('/api/admin/inquiries/:id', requireAuth, requirePermission('leads:manage'), (req: AuthedRequest, res: Response) => {
     store.inquiries = store.inquiries.filter((i) => i.id !== req.params.id);
     recordAudit(req.authUser!, 'inquiry.delete', String(req.params.id));
     saveStore();
     res.json({ ok: true });
   });
 
-  app.get('/api/admin/bookings', requireAuth, requireRole('admin', 'editor'), (_req: AuthedRequest, res: Response) => {
+  app.get('/api/admin/bookings', requireAuth, requirePermission('leads:read'), (_req: AuthedRequest, res: Response) => {
     res.json({ bookings: store.bookings });
   });
 
-  app.get('/api/admin/audit', requireAuth, requireRole('admin', 'editor'), (_req: AuthedRequest, res: Response) => {
+  app.get('/api/admin/audit', requireAuth, requirePermission('audit:read'), (_req: AuthedRequest, res: Response) => {
     res.json({ auditLogs: store.auditLogs.slice(0, 80) });
   });
 
-  // CMS: Projects CRUD (Protected by server-side auth + role)
-  app.post('/api/cms/projects', requireAuth, requireRole('admin', 'editor'), (req: AuthedRequest, res: Response) => {
+  // CMS: Projects CRUD (Protected by server-side auth + granular permission)
+  app.post('/api/cms/projects', requireAuth, requirePermission('projects:write'), (req: AuthedRequest, res: Response) => {
     const body = req.body as Partial<ProjectItem>;
     const titleText = sanitizeString(body.title?.vi || body.title?.en, 120);
     if (!titleText) {
@@ -720,7 +817,7 @@ async function startServer() {
     res.status(201).json(newProject);
   });
 
-  app.put('/api/cms/projects/:id', requireAuth, requireRole('admin', 'editor'), (req: AuthedRequest, res: Response) => {
+  app.put('/api/cms/projects/:id', requireAuth, requirePermission('projects:write'), (req: AuthedRequest, res: Response) => {
     const idx = store.projects.findIndex((p) => p.id === req.params.id);
     if (idx === -1) {
       res.status(404).json({ error: 'Project not found.' });
@@ -771,7 +868,7 @@ async function startServer() {
     res.json(updated);
   });
 
-  app.delete('/api/cms/projects/:id', requireAuth, requireRole('admin', 'editor'), (req: AuthedRequest, res: Response) => {
+  app.delete('/api/cms/projects/:id', requireAuth, requirePermission('projects:delete'), (req: AuthedRequest, res: Response) => {
     const idx = store.projects.findIndex((p) => p.id === req.params.id);
     if (idx === -1) {
       res.status(404).json({ error: 'Project not found.' });
@@ -785,7 +882,7 @@ async function startServer() {
   });
 
   // CMS: Articles CRUD + Material Price Editor (Protected)
-  app.post('/api/cms/articles', requireAuth, requireRole('admin', 'editor'), (req: AuthedRequest, res: Response) => {
+  app.post('/api/cms/articles', requireAuth, requirePermission('articles:write'), (req: AuthedRequest, res: Response) => {
     const body = req.body as Partial<ArticleItem>;
     const title = sanitizeString(body.title?.vi || body.title?.en, 160);
     if (!title) {
@@ -824,7 +921,7 @@ async function startServer() {
     res.status(201).json(art);
   });
 
-  app.put('/api/cms/articles/:id', requireAuth, requireRole('admin', 'editor'), (req: AuthedRequest, res: Response) => {
+  app.put('/api/cms/articles/:id', requireAuth, requirePermission('articles:write'), (req: AuthedRequest, res: Response) => {
     const idx = store.articles.findIndex((a) => a.id === req.params.id);
     if (idx === -1) {
       res.status(404).json({ error: 'Article not found.' });
@@ -867,7 +964,7 @@ async function startServer() {
     res.json(updated);
   });
 
-  app.delete('/api/cms/articles/:id', requireAuth, requireRole('admin', 'editor'), (req: AuthedRequest, res: Response) => {
+  app.delete('/api/cms/articles/:id', requireAuth, requirePermission('articles:delete'), (req: AuthedRequest, res: Response) => {
     const existing = store.articles.find((a) => a.id === req.params.id);
     store.articles = store.articles.filter((a) => a.id !== req.params.id);
     if (existing) recordAudit(req.authUser!, 'article.delete', existing.title.vi);
@@ -875,7 +972,7 @@ async function startServer() {
     res.json({ ok: true });
   });
 
-  app.patch('/api/cms/materials/:id', requireAuth, requireRole('admin', 'editor'), (req: AuthedRequest, res: Response) => {
+  app.patch('/api/cms/materials/:id', requireAuth, requirePermission('materials:write'), (req: AuthedRequest, res: Response) => {
     const mat = store.materials.find((m) => m.id === req.params.id);
     if (!mat) {
       res.status(404).json({ error: 'Material not found.' });
@@ -898,8 +995,8 @@ async function startServer() {
     res.json({ material: mat });
   });
 
-  // Collaboration tasks & comments (Protected for team mutations)
-  app.post('/api/collab/tasks', requireAuth, (req: AuthedRequest, res: Response) => {
+  // Collaboration tasks & comments (Protected for team mutations with collab:write permission)
+  app.post('/api/collab/tasks', requireAuth, requirePermission('collab:write'), (req: AuthedRequest, res: Response) => {
     const body = req.body as Partial<CollabTask>;
     const title = sanitizeString(body.title, 200);
     if (!title) {
@@ -926,7 +1023,7 @@ async function startServer() {
     res.status(201).json(task);
   });
 
-  app.patch('/api/collab/tasks/:id', requireAuth, (req: AuthedRequest, res: Response) => {
+  app.patch('/api/collab/tasks/:id', requireAuth, requirePermission('collab:write'), (req: AuthedRequest, res: Response) => {
     const task = store.tasks.find((t) => t.id === req.params.id);
     if (!task) {
       res.status(404).json({ error: 'Task not found.' });
@@ -940,7 +1037,7 @@ async function startServer() {
     res.json(task);
   });
 
-  app.post('/api/collab/tasks/:id/comments', requireAuth, (req: AuthedRequest, res: Response) => {
+  app.post('/api/collab/tasks/:id/comments', requireAuth, requirePermission('collab:write'), (req: AuthedRequest, res: Response) => {
     const task = store.tasks.find((t) => t.id === req.params.id);
     if (!task) {
       res.status(404).json({ error: 'Task not found.' });
@@ -1282,6 +1379,11 @@ Reference realistic suppliers available in Vietnam when naming supplier hints (e
       const message = err instanceof Error ? err.message : 'Failed to retrieve material advice.';
       res.status(500).json({ error: message });
     }
+  });
+
+  // Always return JSON for unmatched /api/* routes (never fall through to index.html)
+  app.use('/api', (_req: Request, res: Response) => {
+    res.status(404).json({ error: 'API endpoint not found.' });
   });
 
   // Dev Vite middleware vs production static serve
